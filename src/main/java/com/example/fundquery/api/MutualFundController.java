@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -19,22 +20,25 @@ public class MutualFundController {
     }
 
     @GetMapping
-    public List<MutualFund> getAllFunds(){
+    public List<MutualFund> getAllFunds() {
         return mutualFundService.getAllFunds();
     }
 
     @GetMapping("/rating/{rating}")
-    public List<MutualFund> getFundsByRating( @PathVariable String rating){
+    public List<MutualFund> getFundsByRating(@PathVariable String rating) {
         return mutualFundService.getFundsByClRating(rating);
     }
 
     @GetMapping("/category/{category}")
-    public List<MutualFund> getFundsByCategory(@PathVariable String category){
-        return mutualFundService.getFundsByClCategory(category);
+    public List<MutualFund> getFundsByCategory(@PathVariable("category") String clCategoryName) {
+        return mutualFundService.getFundsByClCategoryName(clCategoryName);
     }
 
-    @GetMapping("/category/rating={rating}&category={category")
-    public List<MutualFund> getFundsByMultipleCriteria(@PathVariable String rating, @PathVariable String category){
+    @GetMapping("/search")
+    public List<MutualFund> getFundsByMultipleCriteria(
+            @RequestParam String rating,
+            @RequestParam String category) {
+
         return mutualFundService.getFundsByMultipleCriteria(rating, category);
     }
 

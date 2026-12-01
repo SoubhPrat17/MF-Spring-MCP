@@ -25,13 +25,13 @@ public class MutualFundService {
         return fundsByClRating;
     }
 
-    public List<MutualFund> getFundsByClCategory(String category){
-        List<MutualFund> fundsByCategory=mutualFundRepository.findByClCategory(category);
+    public List<MutualFund> getFundsByClCategoryName(String clCategoryName){
+        List<MutualFund> fundsByCategory=mutualFundRepository.findByClCategoryName(clCategoryName);
         return fundsByCategory;
     }
 
-    public List<MutualFund> getFundsByMultipleCriteria(String clFundRating, String category){
-        List<MutualFund> fundsByMultipleCriteria=mutualFundRepository.findByMultipleCriteria(clFundRating, category);
+    public List<MutualFund> getFundsByMultipleCriteria(String clFundRating, String clCategoryName){
+        List<MutualFund> fundsByMultipleCriteria=mutualFundRepository.findByClFundRatingAndClCategoryName(clFundRating, clCategoryName);
         return fundsByMultipleCriteria;
     }
 
