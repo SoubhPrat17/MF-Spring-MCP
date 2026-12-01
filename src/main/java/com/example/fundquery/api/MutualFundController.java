@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -41,5 +42,16 @@ public class MutualFundController {
 
         return mutualFundService.getFundsByMultipleCriteria(rating, category);
     }
+
+    @GetMapping("/searchLike")
+    public List<MutualFund> getFundsLikeCategory(@RequestParam String category){
+        return mutualFundService.getFundsLikeCategory(category);
+    }
+
+    @GetMapping("/aum")
+    public List<MutualFund> getFundsAum(@RequestParam BigDecimal minAum){
+        return mutualFundService.getFundsGreaterThan(minAum);
+    }
+
 
 }
