@@ -16,5 +16,6 @@ public interface MutualFundRepository extends JpaRepository<MutualFund, String> 
     List<MutualFund> findByClFundRatingAndClCategoryName(String clFundRating, String clCategoryName);
     List<MutualFund> findByClCategoryNameContainingIgnoreCase(String clCategoryName);
     List<MutualFund> findByClAumGreaterThan(BigDecimal clAum);
+    List<MutualFund> findByClCategoryNameContainingIgnoreCaseAndClAumGreaterThan(String clCategoryName, BigDecimal clAum);
 //    This method name is understood by Spring Data JPA as a query to find record by cl_fund_rating
 }

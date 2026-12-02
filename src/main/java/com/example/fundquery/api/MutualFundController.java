@@ -36,22 +36,24 @@ public class MutualFundController {
     }
 
     @GetMapping("/search")
-    public List<MutualFund> getFundsByMultipleCriteria(
-            @RequestParam String rating,
-            @RequestParam String category) {
-
+    public List<MutualFund> getFundsByMultipleCriteria(@RequestParam String rating, @RequestParam String category) {
         return mutualFundService.getFundsByMultipleCriteria(rating, category);
     }
 
     @GetMapping("/searchLike")
-    public List<MutualFund> getFundsLikeCategory(@RequestParam String category){
+    public List<MutualFund> getFundsLikeCategory(@RequestParam String category) {
         return mutualFundService.getFundsLikeCategory(category);
     }
 
     @GetMapping("/aum")
-    public List<MutualFund> getFundsAum(@RequestParam BigDecimal minAum){
+    public List<MutualFund> getFundsAum(@RequestParam BigDecimal minAum) {
         return mutualFundService.getFundsGreaterThan(minAum);
     }
 
+    @GetMapping("/search")
+    public List<MutualFund> getFundsLikeCategoryAndGreaterThan(@RequestParam String category,
+            @RequestParam BigDecimal minAum) {
+        return mutualFundService.getFundsLikeCategoryAndGreaterThan(category, minAum);
+    }
 
 }
